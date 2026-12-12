@@ -2086,3 +2086,10 @@ footer{overflow-x:clip}
 .about-hero>div{padding:110px 22px 100px}
 .about-hero h1{font-size:clamp(44px,4.8vw,68px);margin-bottom:0}
 @media(max-width:600px){.about-hero{min-height:400px}.about-hero>img{object-position:65% center}.about-hero>div{padding:80px 22px 72px}.about-hero h1{font-size:40px}}
+/* Why we began: no edge lines; soft logo purple-to-teal gradient (2026-12) */
+.about-page .story-layout{border-left:0;background:linear-gradient(115deg,#e9e1f6 0%,#f3eef4 45%,#e6f1f2 70%,#d6ebf2 100%)}
+.about-page .story-layout::before,.about-page .story-layout::after{display:none}
+@media(max-width:600px){.about-page .story-layout{border-left:0;background:linear-gradient(170deg,#e9e1f6 0%,#f3eef4 45%,#d6ebf2 100%)}}
+/* Why we began: lean the gradient toward the logo teal */
+.about-page .story-layout{background:linear-gradient(115deg,#e7e1f5 0%,#dcecf2 32%,#cfe7ef 65%,#bfdfeb 100%)}
+@media(max-width:600px){.about-page .story-layout{background:linear-gradient(170deg,#e7e1f5 0%,#d6eaf1 40%,#bfdfeb 100%)}}
