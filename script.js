@@ -140,15 +140,28 @@ window.addEventListener("scroll", () => {
   lastScroll = currentScroll;
 }, { passive: true });
 
-// Resources page: highlight the current section in the "On this page" menu
+// Keep a CSS variable with the sticky header's height (used by the Resources section bar)
+const setHeaderHeight = () => {
+  const siteHeader = document.querySelector(".header");
+  if (siteHeader) document.documentElement.style.setProperty("--header-h", siteHeader.offsetHeight + "px");
+};
+setHeaderHeight();
+window.addEventListener("resize", setHeaderHeight);
+
+// Resources page: highlight the current section in the side menu and the mobile section bar
 const resourceToc = document.querySelector(".rg-toc");
+const jumpTrack = document.querySelector(".rg-jumpbar-track");
 if (resourceToc && "IntersectionObserver" in window) {
-  const tocLinks = [...resourceToc.querySelectorAll('a[href^="#"]')];
-  const sectionsById = tocLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const tocLinks = [...document.querySelectorAll('.rg-toc a[href^="#"], .rg-jumpbar a[href^="#"]')];
+  const sectionsById = [...new Set(tocLinks.map((link) => link.getAttribute("href")))].map((id) => document.querySelector(id)).filter(Boolean);
   const tocObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         tocLinks.forEach((link) => link.classList.toggle("is-current", link.getAttribute("href") === "#" + entry.target.id));
+        const chip = jumpTrack && jumpTrack.querySelector('a[href="#' + entry.target.id + '"]');
+        if (chip && jumpTrack.offsetParent) {
+          jumpTrack.scrollTo({ left: chip.offsetLeft - 16, behavior: "smooth" });
+        }
       }
     });
   }, { rootMargin: "-40% 0px -55% 0px" });

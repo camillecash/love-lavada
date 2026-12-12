@@ -1972,3 +1972,53 @@ footer small a[href*="cashwebstudio.com"]:hover{transform:translateY(-2px)}
 #youth,#substance,#statewide,.rg-toc a[href="#youth"],.rg-toc a[href="#substance"],.rg-toc a[href="#statewide"],.rg-toc a[href="#help-someone"]{--accent:#23798f;--tint:#e9f3f5;--wash:rgba(46,145,173,.1)}
 .dir-entry dl{background:var(--tint,#f8f5f0)}
 .rg-toc li a:hover,.rg-toc li a.is-current{color:var(--accent,var(--plum));border-left-color:var(--accent,var(--plum));background:var(--wash,rgba(83,53,121,.05))}
+
+/* Board page: smaller headshots, four across (2026-12) */
+.board-members .people-grid{grid-template-columns:repeat(4,1fr);gap:50px 28px}
+.board-members .headshot-frame{height:auto;aspect-ratio:4/5}
+.board-members .people-grid h2{font-size:22px}
+@media(max-width:900px){
+  .board-members .people-grid{grid-template-columns:repeat(2,1fr);padding-left:44px;padding-right:44px}
+}
+@media(max-width:600px){
+  .board-members .people-grid{grid-template-columns:repeat(2,1fr);gap:36px 16px;padding:0 22px 75px}
+  .board-members .people-grid img{height:100%}
+  .board-members .people-grid h2{font-size:18px}
+}
+.board-members .people-grid article:nth-child(1) img{transform:scale(1.5);transform-origin:center 38%}
+.board-members .people-grid article:nth-child(1):hover .headshot-frame img{transform:scale(1.56)}
+.board-members .people-grid article:nth-child(3) img{transform:scale(2.05);transform-origin:center 8%}
+.board-members .people-grid article:nth-child(3):hover .headshot-frame img{transform:scale(2.12)}
+.board-members .people-grid article:nth-child(3) img{transform:scale(2.4);transform-origin:center 7%}
+.board-members .people-grid article:nth-child(3):hover .headshot-frame img{transform:scale(2.48)}
+/* Board headshots a little bigger: wider row, tighter gap */
+@media(min-width:901px){
+  .board-members .people-grid{max-width:1340px;gap:50px 22px}
+  .board-members-heading{max-width:1340px}
+}
+
+/* Mobile fixes (2026-12-12): sticky section buttons, bigger hero photos, Home buttons */
+.rg-jumpbar{display:none}
+.rg-jumpbar a[href="#local"],.rg-jumpbar a[href="#grief"],.rg-jumpbar a[href="#safety"]{--accent:var(--plum)}
+.rg-jumpbar a[href="#youth"],.rg-jumpbar a[href="#substance"],.rg-jumpbar a[href="#statewide"],.rg-jumpbar a[href="#help-someone"]{--accent:#23798f}
+@media(max-width:900px){
+  .rg-toc{display:none}
+  .rg-jumpbar{display:block;position:sticky;top:var(--header-h,84px);z-index:20;margin:-56px -44px 30px;padding:12px 0;background:rgba(252,250,246,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 10px 24px rgba(23,42,58,.06)}
+  .rg-jumpbar-track{display:flex;gap:8px;overflow-x:auto;padding:0 44px;scrollbar-width:none;scroll-padding:0 44px}
+  .rg-jumpbar-track::-webkit-scrollbar{display:none}
+  .rg-jumpbar a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font-size:14px;font-weight:700;white-space:nowrap;transition:background .2s ease,color .2s ease}
+  .rg-jumpbar a.is-current{background:var(--accent);color:#fff}
+  .dir-section,.rg-help{scroll-margin-top:calc(var(--header-h,84px) + 80px)}
+}
+@media(max-width:600px){
+  .rg-jumpbar{margin:-40px -16px 24px}
+  .rg-jumpbar-track{padding:0 16px;scroll-padding:0 16px}
+  .rg-hero-photos{grid-template-columns:1fr 1fr;gap:10px}
+  .rg-hero-photos img{height:200px}
+  .rg-hero-photos img:nth-child(1){grid-column:1/-1;height:240px;object-position:center 35%}
+  .rg-hero-photos img:nth-child(2){transform:none}
+  .rg-hero + .rg-emergency{margin-top:-90px;padding-top:140px}
+  .home-hero .actions{flex-direction:column;align-items:stretch}
+  .home-hero .actions .btn{flex:none;width:100%;padding:14px 16px}
+}
+.rg-jumpbar-track{position:relative}
