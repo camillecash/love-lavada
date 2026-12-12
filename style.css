@@ -2079,3 +2079,10 @@ footer{overflow-x:clip}
 @media(max-width:900px){
   .nav-sub,.nav-group:hover .nav-sub,.nav-group:focus-within .nav-sub{transform:none;opacity:1;visibility:visible;transition:none}
 }
+
+/* About (Our Story) hero: purple lupines at sunset (Unsplash, free license), Board-style fade (2026-12) */
+.about-hero{min-height:480px}
+.about-hero>img{object-position:center 45%;filter:saturate(.95)}
+.about-hero>div{padding:110px 22px 100px}
+.about-hero h1{font-size:clamp(44px,4.8vw,68px);margin-bottom:0}
+@media(max-width:600px){.about-hero{min-height:400px}.about-hero>img{object-position:65% center}.about-hero>div{padding:80px 22px 72px}.about-hero h1{font-size:40px}}
