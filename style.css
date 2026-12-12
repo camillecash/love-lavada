@@ -2064,3 +2064,18 @@ footer{overflow-x:clip}
 .header nav .nav-parent::after{width:6px;height:6px;border-right-width:1.4px;border-bottom-width:1.4px;opacity:.7;transform:translateY(-2px) rotate(45deg)}
 .nav-group:hover .nav-parent::after,.nav-group:focus-within .nav-parent::after{opacity:1;transform:translateY(-2px) rotate(45deg)}
 .nav-group:hover .nav-parent::after,.nav-group:focus-within .nav-parent::after{transform:translateY(1px) rotate(225deg)}
+/* Mobile menu: even spacing, sub-links grouped under About */
+@media(max-width:900px){
+  .header nav{gap:0;padding:14px 25px 18px}
+  .header nav > a,.header nav .nav-parent{padding:12px 0;font-size:15px}
+  .nav-group{gap:0}
+  .header nav .nav-parent{padding-bottom:4px}
+  .nav-sub{padding:0 0 8px;gap:0}
+  .header nav .nav-sub a{padding:5px 0;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.66)}
+  .header nav .nav-sub a::before{content:none}
+  .header nav .nav-sub a.active{color:#9ed5e4}
+}
+/* Phone menu: no desktop hover/slide on the sub-links (stops the jump on tap) */
+@media(max-width:900px){
+  .nav-sub,.nav-group:hover .nav-sub,.nav-group:focus-within .nav-sub{transform:none;opacity:1;visibility:visible;transition:none}
+}
