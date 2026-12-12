@@ -139,3 +139,18 @@ window.addEventListener("scroll", () => {
   if (header) header.classList.toggle("has-scrolled", currentScroll > 18);
   lastScroll = currentScroll;
 }, { passive: true });
+
+// Resources page: highlight the current section in the "On this page" menu
+const resourceToc = document.querySelector(".rg-toc");
+if (resourceToc && "IntersectionObserver" in window) {
+  const tocLinks = [...resourceToc.querySelectorAll('a[href^="#"]')];
+  const sectionsById = tocLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const tocObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach((link) => link.classList.toggle("is-current", link.getAttribute("href") === "#" + entry.target.id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  sectionsById.forEach((section) => tocObserver.observe(section));
+}
