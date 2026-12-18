@@ -167,3 +167,20 @@ if (resourceToc && "IntersectionObserver" in window) {
   }, { rootMargin: "-40% 0px -55% 0px" });
   sectionsById.forEach((section) => tocObserver.observe(section));
 }
+
+// Board bios: open each full bio in a dialog
+document.querySelectorAll(".bio-open").forEach((button) => {
+  const dialog = document.getElementById(button.dataset.bio);
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  button.addEventListener("click", () => dialog.showModal());
+  dialog.querySelector(".bio-close")?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+// Donate page: reset the Zeffy form so donors can change their amount
+document.querySelector(".donate-restart")?.addEventListener("click", () => {
+  const frame = document.querySelector(".zeffy-embed iframe");
+  if (frame) frame.src = frame.src;
+});
