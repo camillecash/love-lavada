@@ -2213,3 +2213,4 @@ body:has(.bio-dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.walk-grid img{transition:none}}
 @media(min-width:901px){.walk-grid{grid-template-rows:230px 230px 320px}}
 .walk-intro{max-width:none}
+@media(max-width:900px){.walk-grid{grid-auto-flow:row dense}}
