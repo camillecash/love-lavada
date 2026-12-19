@@ -2214,3 +2214,100 @@ body:has(.bio-dialog[open]){overflow:hidden}
 @media(min-width:901px){.walk-grid{grid-template-rows:230px 230px 320px}}
 .walk-intro{max-width:none}
 @media(max-width:900px){.walk-grid{grid-auto-flow:row dense}}
+
+/* Bio pop-up v2: header (photo, role, name, close) + body; header pins on phones (2026-12-18) */
+.bio-dialog-inner{grid-template-columns:300px 1fr;grid-template-areas:"photo id" "photo body";column-gap:48px;row-gap:0;align-items:start}
+.bio-head{display:contents}
+.bio-head .bio-photo{grid-area:photo;position:sticky;top:0}
+.bio-id{grid-area:id;padding-right:40px}
+.bio-body{grid-area:body}
+.bio-id h2{margin:0 0 22px;font-size:clamp(30px,3vw,40px);color:var(--navy)}
+.bio-body p{margin:0 0 16px;font-size:16.5px;line-height:1.75;color:#3d5058}
+.bio-body .board-quote{margin:0 0 22px;padding:16px 20px;background:#f3eff8;border-left:3px solid var(--plum);font-size:16px}
+@media(max-width:760px){
+  .bio-dialog-inner{display:block;padding:0;background:#fff}
+  .bio-head{display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:2;padding:14px 64px 14px 18px;background:linear-gradient(180deg,#f3eff8,#f7f4fa);border-bottom:1px solid #e6e0ee;box-shadow:0 6px 16px rgba(23,42,58,.06)}
+  .bio-head .bio-photo{position:static;flex:0 0 64px;width:64px;height:64px;aspect-ratio:auto;border-radius:50%;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(23,42,58,.15)}
+  .bio-id{padding:0;min-width:0}
+  .bio-id .bio-role{margin:0 0 2px;font-size:10px;letter-spacing:.12em}
+  .bio-id h2{margin:0;font-size:22px;line-height:1.15}
+  .bio-close{top:50%;right:14px;transform:translateY(-50%);width:38px;height:38px;font-size:22px}
+  .bio-body{padding:22px 20px 30px}
+  .bio-body p{font-size:16px;line-height:1.7}
+  .bio-body .board-quote{font-size:15px}
+}
+
+/* Bio pop-up v3: only the bio text scrolls; photo + name + close stay put (2026-12-18) */
+.bio-dialog{overflow:hidden}
+.bio-dialog-inner{display:flex;align-items:stretch;gap:48px;max-height:calc(100dvh - 48px);padding:0;background:linear-gradient(180deg,#f3eff8 0,#fff 220px)}
+.bio-head{display:flex;flex-direction:column;gap:22px;flex:0 0 300px;padding:52px 0 52px 52px;position:static;box-shadow:none;border:0;background:none}
+.bio-head .bio-photo{position:static;width:100%;height:auto;aspect-ratio:4/5;border-radius:0;flex:none}
+.bio-id{padding:0}
+.bio-id h2{margin:0}
+.bio-body{flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:52px 72px 52px 0}
+.bio-close{position:absolute;top:14px;right:14px;transform:none;z-index:3}
+@media(max-width:760px){
+  .bio-dialog{max-height:calc(100dvh - 20px)}
+  .bio-dialog-inner{flex-direction:column;gap:0;max-height:calc(100dvh - 20px);background:#fff}
+  .bio-head{flex:none;flex-direction:row;align-items:center;gap:14px;padding:14px 64px 14px 18px;background:linear-gradient(180deg,#f3eff8,#f7f4fa);border-bottom:1px solid #e6e0ee;box-shadow:0 6px 16px rgba(23,42,58,.06);position:relative;z-index:2}
+  .bio-head .bio-photo{flex:0 0 64px;width:64px;height:64px;aspect-ratio:auto;border-radius:50%;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(23,42,58,.15)}
+  .bio-id h2{font-size:22px;line-height:1.15}
+  .bio-close{top:50%;transform:translateY(-50%);width:38px;height:38px;font-size:22px}
+  .bio-body{flex:1 1 auto;padding:22px 20px 30px}
+}
+@media(max-width:760px){
+  .bio-head .bio-photo[data-p=jamie] img{transform:scale(2.3);transform-origin:center 24%}
+  .bio-head .bio-photo[data-p=precious] img{object-position:center 30%;transform:scale(1.3);transform-origin:center 18%}
+  .bio-head .bio-photo[data-p=briana] img{transform:scale(3.8);transform-origin:center 11%}
+  .bio-head .bio-photo[data-p=james] img{transform:scale(2);transform-origin:center 12%}
+}
+
+/* Bio pop-up v4: original desktop layout (photo + quote left, role + name above bio); only the bio paragraphs scroll (2026-12-18) */
+.bio-dialog-inner{display:flex;align-items:stretch;gap:48px;max-height:calc(100dvh - 48px);padding:0;background:linear-gradient(180deg,#f3eff8 0,#fff 220px)}
+.bio-side{flex:0 0 300px;padding:52px 0 52px 52px;overflow-y:auto}
+.bio-side .bio-photo{position:static;width:100%;height:auto;aspect-ratio:4/5;border-radius:0}
+.bio-side .bio-quote-side{margin:22px 0 0}
+.bio-quote-mobile{display:none}
+.bio-main{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column}
+.bio-main .bio-id{flex:none;padding:52px 72px 0 0}
+.bio-main .bio-id h2{margin:0 0 22px}
+.bio-main .bio-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 72px 52px 0}
+.bio-close{position:absolute;top:14px;right:14px;transform:none;z-index:3}
+@media(max-width:760px){
+  .bio-dialog{height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)}
+  .bio-dialog-inner{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px;height:100%;max-height:none;background:#fff}
+  .bio-dialog-inner::before{content:'';grid-column:1/-1;grid-row:1;background:linear-gradient(180deg,#f3eff8,#f7f4fa);border-bottom:1px solid #e6e0ee;box-shadow:0 6px 16px rgba(23,42,58,.06);z-index:1}
+  .bio-side,.bio-main{display:contents}
+  .bio-side .bio-photo{grid-column:1;grid-row:1;align-self:center;margin:14px 0 14px 18px;width:64px;height:64px;aspect-ratio:auto;border-radius:50%;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(23,42,58,.15);z-index:2}
+  .bio-dialog-inner{grid-template-columns:82px minmax(0,1fr)}
+  .bio-side .bio-quote-side{display:none}
+  .bio-main .bio-id{grid-column:2;grid-row:1;align-self:center;padding:14px 64px 14px 0;z-index:2}
+  .bio-main .bio-id .bio-role{margin:0 0 2px;font-size:10px;letter-spacing:.12em}
+  .bio-main .bio-id h2{margin:0;font-size:22px;line-height:1.15}
+  .bio-main .bio-body{grid-column:1/-1;grid-row:2;padding:22px 20px 30px}
+  .bio-quote-mobile{display:block}
+  .bio-close{top:27px;transform:none;width:38px;height:38px;font-size:22px}
+  .bio-side .bio-photo[data-p=jamie] img{transform:scale(2.3);transform-origin:center 24%}
+  .bio-side .bio-photo[data-p=precious] img{object-position:center 30%;transform:scale(1.3);transform-origin:center 18%}
+  .bio-side .bio-photo[data-p=briana] img{transform:scale(3.8);transform-origin:center 11%}
+  .bio-side .bio-photo[data-p=james] img{transform:scale(2);transform-origin:center 12%}
+}
+.bio-main .bio-body:focus{outline:none}
+.bio-main .bio-body{padding-top:6px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18px);mask-image:linear-gradient(180deg,transparent 0,#000 18px)}
+@media(max-width:760px){.bio-main .bio-body{padding-top:22px}}
+@media(max-width:760px){.bio-dialog-inner{row-gap:0}.bio-main .bio-body{padding-top:20px}}
+/* Phone bio header: small rectangular headshot instead of a circle, same crop as the cards */
+@media(max-width:760px){
+  .bio-dialog-inner{grid-template-columns:78px minmax(0,1fr)}
+  .bio-side .bio-photo{width:60px;height:75px;border-radius:2px;margin:12px 0 12px 18px;box-shadow:0 4px 12px rgba(23,42,58,.15)}
+  .bio-side .bio-photo[data-p=jamie] img{object-position:center 24%;transform:scale(1.5);transform-origin:center 38%}
+  .bio-side .bio-photo[data-p=precious] img{object-position:center 50%;transform:none}
+  .bio-side .bio-photo[data-p=briana] img{object-position:center 18%;transform:scale(2.4);transform-origin:center 7%}
+  .bio-side .bio-photo[data-p=james] img{object-position:center 10%;transform:none}
+  .bio-close{top:30px}
+}
+/* James’s quote: teal quotation marks instead of a side line (2026-12-18) */
+.board-quote,.bio-body .board-quote,.bio-side .bio-quote-side{border-left:0;background:none;padding:0;position:relative}
+.board-quote .q-mark{color:#2492b9;font-family:Georgia,'Times New Roman',serif;font-style:normal;font-weight:700}
+.board-quote .q-open{display:block;font-size:56px;line-height:.6;height:26px;margin-bottom:6px}
+.board-quote .q-close{font-size:1.5em;line-height:0;vertical-align:-.28em;margin-left:2px}
